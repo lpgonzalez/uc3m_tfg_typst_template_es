@@ -5,6 +5,12 @@ Todos los cambios destacables de esta plantilla se documentan en este fichero.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Corregido
+- La declaración de uso de IA enlaza ahora la guía de datos personales
+  publicada por la UC3M, igual que la plantilla en LaTeX.
+
 ## [1.0.0] - 2026-05-24
 
 Primera versión: **port a [Typst](https://typst.app/)** de la

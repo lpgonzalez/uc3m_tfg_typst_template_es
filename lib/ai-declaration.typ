@@ -95,7 +95,7 @@
 
     [*Pregunta 3.* En mi interacción con herramientas de IAG he facilitado *datos de carácter personal* con la debida autorización de los interesados.]
     qtable(
-      ai-yes-cell(personal-data, [SÍ, he usado estos datos con autorización de los interesados y conforme a las instrucciones de la guía aprobada por la Universidad]),
+      ai-yes-cell(personal-data, [SÍ, he usado estos datos con autorización de los interesados y conforme a las instrucciones de la #link("https://www.uc3m.es/secretaria-virtual/media/secretaria-virtual/doc/archivo/doc_guia-proteccion-datos/guia-basica-de-actuacion-para-los-supuestos-de-tratamiento-de-datos-personales-en-el-proceso-de-elaboracion-de-una-tesis-doctoral-o-un-trabajo-fin-de-titulacion-2.pdf")[guía aprobada por la Universidad]]),
       ai-no-cell(personal-data, [NO, no he usado datos de carácter personal]),
     )
 
