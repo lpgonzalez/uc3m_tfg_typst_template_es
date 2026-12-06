@@ -10,6 +10,8 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
 ### Corregido
 - La declaración de uso de IA enlaza ahora la guía de datos personales
   publicada por la UC3M, igual que la plantilla en LaTeX.
+- La plantilla vuelve a compilar con Typst 0.15.1: el paquete *mitex* pasa
+  de la versión 0.2.4, que falla con ella, a la 0.2.7.
 
 ## [1.0.0] - 2026-05-24
 
