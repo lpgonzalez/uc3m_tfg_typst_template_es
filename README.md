@@ -21,8 +21,10 @@ buscas una sintaxis más sencilla y compilación instantánea, esta es tu opció
 
 ## Requisitos
 
-- **[Typst](https://github.com/typst/typst) 0.13 o posterior** (desarrollada y
-  validada con 0.14.2). Una sola herramienta; no hace falta instalar nada más.
+- **[Typst](https://github.com/typst/typst) 0.15.1**, la versión con la que
+  está comprobada. Con otras puede funcionar, pero no está comprobado: con la
+  0.15.1, por ejemplo, dejó de compilar la versión 1.0.0 de la plantilla. Una
+  sola herramienta; no hace falta instalar nada más.
 - Las **tipografías van incluidas** en `fonts/` (TeX Gyre Heros, TeX Gyre Cursor,
   New Computer Modern Math y OpenMoji), así que no tienes que instalarlas en el
   sistema.
@@ -69,6 +71,26 @@ y pulsa el botón de previsualización.
 Crea un proyecto y **sube la carpeta completa, incluida `fonts/`**. La app
 detecta las fuentes del proyecto automáticamente. La exportación a PDF/A desde la
 interfaz web es limitada; para el fichero final usa la línea de comandos local.
+
+**Sin `fonts/`, typst.app sólo avisa de una parte.** El servicio tiene sus
+propias tipografías y no se le puede pedir que no las use: si falta `fonts/`,
+avisa («unknown font family») de las que no tiene, como OpenMoji, y usa en
+silencio su copia de las que sí tiene, como Heros y Cursor. Para comprobar el
+PDF descargado, mira sus tipografías con `pdffonts`, del paquete
+`poppler-utils` (en Linux o en WSL):
+
+```bash
+pdffonts main.pdf
+```
+
+Quitando las seis letras y el «+» del principio de cada nombre, no puede salir
+ninguna que no sea TeXGyreHeros, TeXGyreCursor, NewCMMath u OpenMojiColor; si
+sale otra (por ejemplo, otra tipografía de emojis), algo se ha sustituido.
+
+**La versión de Typst de typst.app puede no ser la tuya**: el servicio se
+actualiza por su cuenta, y un documento que compila en una puede fallar o
+cambiar en la otra. La versión con la que se compiló va dentro del PDF, en el
+campo *Creator*, que enseña `pdfinfo main.pdf`.
 
 ---
 

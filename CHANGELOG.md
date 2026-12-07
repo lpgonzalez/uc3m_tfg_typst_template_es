@@ -38,6 +38,10 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
   por OpenMoji.
 - **Las viñetas de las listas son las de LaTeX** (•, –, ∗, ·), que están en
   TeX Gyre Heros, en lugar de las de Typst por omisión.
+- **El README pide Typst 0.15.1**, la versión con la que está comprobada, en
+  lugar de «0.13 o posterior»; y para typst.app explica qué pasa si no se sube
+  `fonts/`, cómo comprobar las tipografías del PDF descargado y que su versión
+  de Typst puede no ser la local.
 
 ## [1.0.0] - 2026-05-24
 
