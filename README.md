@@ -31,9 +31,9 @@ buscas una sintaxis más sencilla y compilación instantánea, esta es tu opció
 - Los paquetes que usa (`mitex`, `glossarium`, `subpar`) se descargan solos de
   [Typst Universe](https://typst.app/universe/) la primera vez que compilas (con
   conexión a internet); después quedan en la caché local.
-- *Opcional:* [Python](https://www.python.org/) con
-  [PyMuPDF](https://pymupdf.readthedocs.io/) (`pip install -r tools/requirements.txt`)
-  solo si quieres ejecutar `tools/polish.py` (ver más abajo).
+- Nada más: para compilar bastan Typst y `fonts/`. El retoque opcional
+  `tools/polish.py` necesita además [uv](https://docs.astral.sh/uv/) (ver más
+  abajo), pero no hace falta para compilar.
 
 ---
 
@@ -183,7 +183,7 @@ preservación a largo plazo con fuentes y metadatos incrustados. Para generarlo:
 3. *(Opcional)* Ejecuta el retoque de marcadores y metadatos:
 
    ```bash
-   python tools/polish.py
+   uv run tools/polish.py
    ```
 
 4. Valida el resultado con [veraPDF](https://verapdf.org) o Adobe Preflight antes
@@ -208,6 +208,19 @@ versión LaTeX sí ofrece:
 
 Es totalmente **opcional**: si no lo ejecutas, el PDF sigue siendo válido, pero
 los marcadores llevarán número y el documento no abrirá el panel automáticamente.
+
+**Es una herramienta de quien mantiene la plantilla, no un requisito para
+compilar**: para compilar sólo hacen falta Typst y `fonts/`. Necesita Python
+3.10 o posterior y PyMuPDF, que van declarados dentro del propio guion, en su
+bloque `# /// script` (el estándar PEP 723). [uv](https://docs.astral.sh/uv/)
+lee ese bloque y prepara un entorno aparte con la dependencia, así que no se
+instala nada a mano:
+
+```bash
+uv run tools/polish.py
+```
+
+Cualquier otra herramienta que entienda el PEP 723 sirve igual.
 Los valores `Template.*` se editan en `tools/template_info.json` (los actualiza
 quien mantiene la plantilla, no el alumnado en cada TFG).
 

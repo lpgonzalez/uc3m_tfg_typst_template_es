@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pymupdf>=1.27,<2"]
+# ///
 # =====================================================================
 #  polish.py  —  retoques PDF/A-safe para el PDF generado por Typst
 #  ---------------------------------------------------------------------
@@ -17,11 +21,13 @@
 #  lib/ai-declaration.typ, así que aquí no hace falta tocarlo.
 #
 #  Uso:
-#      python tools/polish.py                 # retoca main.pdf in situ
-#      python tools/polish.py entrada.pdf     # retoca ese PDF in situ
-#      python tools/polish.py entr.pdf sal.pdf
+#      uv run tools/polish.py                 # retoca main.pdf in situ
+#      uv run tools/polish.py entrada.pdf     # retoca ese PDF in situ
+#      uv run tools/polish.py entr.pdf sal.pdf
 #
-#  Requisito:  pip install pymupdf
+#  Requisito: PyMuPDF, declarado en el bloque «script» de arriba (PEP 723).
+#  uv lo lee e instala la dependencia en un entorno aparte; cualquier otra
+#  herramienta que entienda el PEP 723 vale igual.
 #  Recompila main.pdf antes de ejecutarlo (la actualización es incremental).
 #  Los valores Template.* se editan en tools/template_info.json.
 # =====================================================================
@@ -35,7 +41,7 @@ import shutil
 try:
     import fitz  # PyMuPDF
 except ImportError:
-    sys.exit("Falta PyMuPDF. Instálalo con:  pip install -r tools/requirements.txt")
+    sys.exit("Falta PyMuPDF. Ejecuta el guion con:  uv run tools/polish.py")
 
 # Fichero con los metadatos de la plantilla (junto a este script).
 _INFO_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template_info.json")
