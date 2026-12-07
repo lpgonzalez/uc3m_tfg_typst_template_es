@@ -12,6 +12,11 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
   publicada por la UC3M, igual que la plantilla en LaTeX.
 - La plantilla vuelve a compilar con Typst 0.15.1: el paquete *mitex* pasa
   de la versión 0.2.4, que falla con ella, a la 0.2.7.
+- **Las licencias de las tipografías**: el README decía que toda la plantilla
+  era MIT, y las tipografías de `fonts/` tienen la suya. Ahora tiene un
+  apartado de licencias, cada tipografía lleva el texto de la suya en `fonts/`,
+  y el capítulo de demostración reconoce la autoría de OpenMoji, que su
+  licencia CC BY-SA 4.0 pide.
 
 ### Cambiado
 - **Todas las tipografías salen de `fonts/`**, y la compilación no usa ninguna

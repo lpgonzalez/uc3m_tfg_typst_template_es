@@ -227,7 +227,25 @@ a la comunidad de Typst por su soporte y a quienes crearon Typst.
 
 ---
 
-## Licencia
+## Licencias
 
-Esta plantilla se distribuye bajo la licencia **MIT** (ver [LICENSE](LICENSE)):
-puedes usarla, modificarla y redistribuirla libremente, incluido tu propio TFG.
+**La plantilla** (los ficheros `.typ`, `tools/`, este README y el resto de
+ficheros propios) se distribuye bajo la licencia **MIT** (ver
+[LICENSE](LICENSE)): puedes usarla, modificarla y redistribuirla libremente,
+incluido tu propio TFG.
+
+**El MIT no cubre las tipografías** de `fonts/`. Cada una tiene su licencia,
+cuyo texto va junto a ella:
+
+| Tipografía | Fichero | Autoría | Licencia |
+| --- | --- | --- | --- |
+| TeX Gyre Heros y TeX Gyre Cursor | `texgyreheros-*.otf`, `texgyrecursor-*.otf` | B. Jackowski y J. M. Nowacki (GUST e-foundry) | GUST Font License, en [`fonts/GUST-FONT-LICENSE.txt`](fonts/GUST-FONT-LICENSE.txt) |
+| New Computer Modern Math | `NewCMMath-Book.otf` | Antonis Tsolomitis | GUST Font License, en [`fonts/GUST-FONT-LICENSE.txt`](fonts/GUST-FONT-LICENSE.txt) |
+| OpenMoji | `OpenMoji-color-glyf_colr_0.ttf` | HfG Schwäbisch Gmünd, [openmoji.org](https://openmoji.org) | CC BY-SA 4.0, en [`fonts/OpenMoji-LICENSE.txt`](fonts/OpenMoji-LICENSE.txt) |
+
+La licencia de OpenMoji pide reconocer su autoría: si tu TFG usa emojis,
+consúltala. Las tipografías se toman sin modificar de
+[CTAN](https://ctan.org/) y del proyecto [OpenMoji](https://openmoji.org).
+
+**El MIT tampoco cubre los logotipos** de `images/` (el de la UC3M, el de
+Creative Commons y el del GUL), que son de sus titulares.
