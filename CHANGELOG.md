@@ -46,6 +46,9 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
   el estándar PEP 723, y se ejecuta con `uv run tools/polish.py`. Desaparece
   `tools/requirements.txt`. Compilar la plantilla sigue sin necesitar más que
   Typst y `fonts/`.
+- **La vista previa de VS Code no usa las tipografías del sistema**
+  (`"tinymist.systemFonts": false`), y el README avisa de que no es idéntica
+  al PDF final.
 
 ## [1.0.0] - 2026-05-24
 

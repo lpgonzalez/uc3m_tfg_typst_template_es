@@ -62,9 +62,14 @@ tipografías en cualquier máquina. El resultado es `main.pdf`.
 ### En VS Code (extensión Tinymist)
 
 Instala la extensión **Tinymist Typst** y abre la carpeta. El fichero
-`.vscode/settings.json` ya incluye `"tinymist.fontPaths": ["fonts"]`, así que la
-previsualización usa las fuentes correctas sin configurar nada. Abre `main.typ`
-y pulsa el botón de previsualización.
+`.vscode/settings.json` ya incluye `"tinymist.fontPaths": ["fonts"]` y
+`"tinymist.systemFonts": false`, así que la previsualización usa las fuentes de
+la plantilla y no las de tu sistema, sin configurar nada. Abre `main.typ` y
+pulsa el botón de previsualización.
+
+Aun así, Tinymist sigue usando las tipografías que Typst lleva dentro, y no hay
+ajuste para quitarlas: la vista previa se parece al PDF final, pero no es
+idéntica. **El PDF que vale es el de la orden de compilar de arriba.**
 
 ### En typst.app (web)
 

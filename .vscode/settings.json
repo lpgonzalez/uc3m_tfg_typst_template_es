@@ -4,6 +4,11 @@
   // previsualización las use (TeX Gyre Heros/Cursor, New Computer Modern Math y OpenMoji).
   "tinymist.fontPaths": ["fonts"],
 
+  // Sin las tipografías del sistema, como en la compilación del README.
+  // Tinymist sigue usando las que Typst lleva dentro: la vista previa se
+  // parece al PDF de la orden del README, pero no es idéntica.
+  "tinymist.systemFonts": false,
+
   // Exporta a PDF/A-2b al guardar (quítalo si prefieres exportar a mano).
   "tinymist.exportPdf": "never",
   "tinymist.compileStatus": "enable"
