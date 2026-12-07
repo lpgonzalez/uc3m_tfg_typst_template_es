@@ -7,6 +7,14 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Añadido
+- **`tools/comprobar.sh`**, para quien mantiene la plantilla: compila y
+  comprueba lo que Typst no dice (las tipografías exactas del PDF, las
+  páginas, que el PDF sea reproducible y que cada sección generada tenga
+  contenido).
+- El README explica cómo obtener un PDF reproducible con `SOURCE_DATE_EPOCH`,
+  y que la versión de Typst va dentro del PDF.
+
 ### Corregido
 - La declaración de uso de IA enlaza ahora la guía de datos personales
   publicada por la UC3M, igual que la plantilla en LaTeX.

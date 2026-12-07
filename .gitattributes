@@ -11,3 +11,4 @@ images/*      linguist-vendored
 # El retoque del PDF es una utilidad de compilación opcional; no debe contar
 # como lenguaje principal del repositorio (este es un proyecto Typst).
 tools/*.py    linguist-detectable=false
+tools/*.sh    linguist-detectable=false

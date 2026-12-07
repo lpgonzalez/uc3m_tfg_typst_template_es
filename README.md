@@ -109,6 +109,7 @@ images/
   examples/             Imágenes usadas por el capítulo de demostración
 
 tools/
+  comprobar.sh          Comprobación de la plantilla (para quien la mantiene)
   polish.py             Retoque opcional del PDF (marcadores + metadatos)
   template_info.json    Metadatos de la plantilla (versión/procedencia)
 ```
@@ -187,6 +188,50 @@ Es totalmente **opcional**: si no lo ejecutas, el PDF sigue siendo válido, pero
 los marcadores llevarán número y el documento no abrirá el panel automáticamente.
 Los valores `Template.*` se editan en `tools/template_info.json` (los actualiza
 quien mantiene la plantilla, no el alumnado en cada TFG).
+
+---
+
+## Comprobar la plantilla (para quien la mantiene)
+
+`tools/comprobar.sh` compila la plantilla y comprueba lo que Typst no dice:
+Typst termina bien aunque cambie una tipografía por otra o aunque deje vacío un
+índice. Necesita Typst y las órdenes `pdffonts`, `pdfinfo` y `pdftotext`, que
+vienen en el paquete `poppler-utils` de las distribuciones de Linux. Desde la
+carpeta del proyecto:
+
+```bash
+bash tools/comprobar.sh
+```
+
+Si todo está bien, termina en «Todo bien.» y sale con 0; si no, marca con «MAL»
+(en rojo, en un terminal) cada comprobación que falla y sale con 1. Comprueba:
+
+- que Typst sale con 0 y sin avisos;
+- que dos compilaciones dan el mismo PDF, byte a byte;
+- el número de páginas;
+- que las tipografías del PDF son exactamente las de `fonts/` que se esperan, y
+  que todas van incrustadas;
+- que cada sección que se genera (los tres índices, el resumen, el abstract,
+  los acrónimos, el glosario, la bibliografía y la declaración de IA) contiene
+  un texto que sólo aparece si se generó.
+
+Comprueba la plantilla tal como se publica, con el capítulo de demostración: con
+un TFG de verdad dentro, falla, y es lo esperado.
+
+### Un PDF reproducible
+
+Typst guarda en el PDF la fecha de compilación, así que dos compilaciones del
+mismo documento dan ficheros distintos. Con la variable `SOURCE_DATE_EPOCH`
+(una fecha fija, en segundos desde 1970) dan el mismo, byte a byte:
+
+```bash
+SOURCE_DATE_EPOCH=1764547200 typst compile --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
+```
+
+Si se compila dos veces y `sha256sum main.pdf` da la misma suma, es
+reproducible. **La versión de Typst también va dentro del PDF** (en el campo
+*Creator*, que enseña `pdfinfo main.pdf`): al actualizar Typst, la suma cambia
+aunque el documento no haya cambiado.
 
 ---
 
