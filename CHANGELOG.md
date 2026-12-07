@@ -11,7 +11,9 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
 - **`tools/comprobar.sh`**, para quien mantiene la plantilla: compila y
   comprueba lo que Typst no dice (las tipografías exactas del PDF, las
   páginas, que el PDF sea reproducible y que cada sección generada tenga
-  contenido).
+  contenido). Comprueba el PDF tal como se publica, en PDF/A-2b y retocado, y
+  lee de vuelta con pypdf los metadatos `Template.*`, el panel de marcadores y
+  la declaración PDF/A; con una ruta detrás, deja allí el PDF comprobado.
 - El README explica cómo obtener un PDF reproducible con `SOURCE_DATE_EPOCH`,
   y que la versión de Typst va dentro del PDF.
 

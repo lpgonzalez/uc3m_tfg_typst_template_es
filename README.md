@@ -238,25 +238,46 @@ quien mantiene la plantilla, no el alumnado en cada TFG).
 
 `tools/comprobar.sh` compila la plantilla y comprueba lo que Typst no dice:
 Typst termina bien aunque cambie una tipografía por otra o aunque deje vacío un
-índice. Necesita Typst y las órdenes `pdffonts`, `pdfinfo` y `pdftotext`, que
-vienen en el paquete `poppler-utils` de las distribuciones de Linux. Desde la
-carpeta del proyecto:
+índice. Comprueba el PDF tal como se publica: en PDF/A-2b y retocado con
+`tools/polish.py`. Necesita Typst, las órdenes `pdffonts`, `pdfinfo` y
+`pdftotext` (del paquete `poppler-utils`), `pipx` y pypdf (del paquete
+`python3-pypdf`). En Debian y Ubuntu:
+
+```bash
+sudo apt install poppler-utils pipx python3-pypdf
+```
+
+Desde la carpeta del proyecto:
 
 ```bash
 bash tools/comprobar.sh
 ```
 
+Con una ruta detrás (`bash tools/comprobar.sh plantilla.pdf`), si todo está
+bien deja allí el PDF comprobado; así, el que se publica es el mismo que pasó la
+comprobación.
+
 Si todo está bien, termina en «Todo bien.» y sale con 0; si no, marca con «MAL»
 (en rojo, en un terminal) cada comprobación que falla y sale con 1. Comprueba:
 
 - que Typst sale con 0 y sin avisos;
-- que dos compilaciones dan el mismo PDF, byte a byte;
+- que `tools/polish.py` retoca el PDF sin fallar;
+- que dos compilaciones, con su retoque, dan el mismo PDF, byte a byte;
 - el número de páginas;
 - que las tipografías del PDF son exactamente las de `fonts/` que se esperan, y
   que todas van incrustadas;
 - que cada sección que se genera (los tres índices, el resumen, el abstract,
   los acrónimos, el glosario, la bibliografía y la declaración de IA) contiene
-  un texto que sólo aparece si se generó.
+  un texto que sólo aparece si se generó;
+- y, leído de vuelta con pypdf, lo que escribe el retoque: cada metadato
+  `Template.*` con el valor de `tools/template_info.json`, que el documento
+  abre con el panel de marcadores (`PageMode /UseOutlines`), que hay
+  marcadores y ninguno lleva la numeración delante, y que el PDF sigue
+  declarando PDF/A-2b.
+
+**Lo de PDF/A comprueba que la declaración sobrevive al retoque, no que el PDF
+sea conforme**: un PDF puede declararse PDF/A-2b y no serlo. Para validarlo de
+verdad, [veraPDF](https://verapdf.org).
 
 Comprueba la plantilla tal como se publica, con el capítulo de demostración: con
 un TFG de verdad dentro, falla, y es lo esperado.
