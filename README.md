@@ -32,7 +32,7 @@ buscas una sintaxis más sencilla y compilación instantánea, esta es tu opció
   [Typst Universe](https://typst.app/universe/) la primera vez que compilas (con
   conexión a internet); después quedan en la caché local.
 - Nada más: para compilar bastan Typst y `fonts/`. El retoque opcional
-  `tools/polish.py` necesita además [uv](https://docs.astral.sh/uv/) (ver más
+  `tools/polish.py` necesita además [pipx](https://pipx.pypa.io/) (ver más
   abajo), pero no hace falta para compilar.
 
 ---
@@ -188,7 +188,7 @@ preservación a largo plazo con fuentes y metadatos incrustados. Para generarlo:
 3. *(Opcional)* Ejecuta el retoque de marcadores y metadatos:
 
    ```bash
-   uv run tools/polish.py
+   pipx run --path tools/polish.py
    ```
 
 4. Valida el resultado con [veraPDF](https://verapdf.org) o Adobe Preflight antes
@@ -217,15 +217,18 @@ los marcadores llevarán número y el documento no abrirá el panel automáticam
 **Es una herramienta de quien mantiene la plantilla, no un requisito para
 compilar**: para compilar sólo hacen falta Typst y `fonts/`. Necesita Python
 3.10 o posterior y PyMuPDF, que van declarados dentro del propio guion, en su
-bloque `# /// script` (el estándar PEP 723). [uv](https://docs.astral.sh/uv/)
-lee ese bloque y prepara un entorno aparte con la dependencia, así que no se
-instala nada a mano:
+bloque `# /// script` (el estándar PEP 723). [pipx](https://pipx.pypa.io/),
+que Debian y Ubuntu empaquetan (`sudo apt install pipx`), lee ese bloque y
+prepara un entorno aparte con la dependencia, así que no se instala nada a
+mano:
 
 ```bash
-uv run tools/polish.py
+pipx run --path tools/polish.py
 ```
 
-Cualquier otra herramienta que entienda el PEP 723 sirve igual.
+Termina con «Retocado -> main.pdf». Si tienes [uv](https://docs.astral.sh/uv/),
+`uv run tools/polish.py` hace lo mismo; y cualquier otra herramienta que
+entienda el PEP 723 sirve igual.
 Los valores `Template.*` se editan en `tools/template_info.json` (los actualiza
 quien mantiene la plantilla, no el alumnado en cada TFG).
 

@@ -21,13 +21,13 @@
 #  lib/ai-declaration.typ, así que aquí no hace falta tocarlo.
 #
 #  Uso:
-#      uv run tools/polish.py                 # retoca main.pdf in situ
-#      uv run tools/polish.py entrada.pdf     # retoca ese PDF in situ
-#      uv run tools/polish.py entr.pdf sal.pdf
+#      pipx run --path tools/polish.py                 # retoca main.pdf in situ
+#      pipx run --path tools/polish.py entrada.pdf     # retoca ese PDF in situ
+#      pipx run --path tools/polish.py entr.pdf sal.pdf
 #
 #  Requisito: PyMuPDF, declarado en el bloque «script» de arriba (PEP 723).
-#  uv lo lee e instala la dependencia en un entorno aparte; cualquier otra
-#  herramienta que entienda el PEP 723 vale igual.
+#  pipx lo lee e instala la dependencia en un entorno aparte. uv también
+#  (uv run tools/polish.py), y cualquier herramienta que entienda el PEP 723.
 #  Recompila main.pdf antes de ejecutarlo (la actualización es incremental).
 #  Los valores Template.* se editan en tools/template_info.json.
 # =====================================================================
@@ -41,7 +41,7 @@ import shutil
 try:
     import fitz  # PyMuPDF
 except ImportError:
-    sys.exit("Falta PyMuPDF. Ejecuta el guion con:  uv run tools/polish.py")
+    sys.exit("Falta PyMuPDF. Ejecuta el guion con:  pipx run --path tools/polish.py")
 
 # Fichero con los metadatos de la plantilla (junto a este script).
 _INFO_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template_info.json")
