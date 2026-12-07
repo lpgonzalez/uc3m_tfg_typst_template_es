@@ -39,7 +39,7 @@ import sys
 import shutil
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf as fitz  # PyMuPDF (el nombre «fitz» está obsoleto)
 except ImportError:
     sys.exit("Falta PyMuPDF. Ejecuta el guion con:  pipx run --path tools/polish.py")
 
@@ -105,7 +105,9 @@ def polish(src: str, dst: str) -> None:
 
     # Guardado INCREMENTAL: conserva los objetos originales y, con ellos, la
     # validez PDF/A-2b (OutputIntent, XMP, etc.).
-    doc.save(dst, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
+    # no_new_id: conserva el /ID que puso Typst. Sin él, PyMuPDF genera uno
+    # nuevo en cada guardado y dos PDF del mismo documento ya no son iguales.
+    doc.save(dst, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP, no_new_id=True)
     doc.close()
     print(f"Retocado -> {dst}  (PageMode=UseOutlines, marcadores sin numeración, "
           f"{n_meta} campos Template.*)")

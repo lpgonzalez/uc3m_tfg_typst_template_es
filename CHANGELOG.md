@@ -25,6 +25,9 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
   apartado de licencias, cada tipografía lleva el texto de la suya en `fonts/`,
   y el capítulo de demostración reconoce la autoría de OpenMoji, que su
   licencia CC BY-SA 4.0 pide.
+- **`tools/polish.py` ya no cambia el identificador del PDF** (`/ID`) al
+  retocarlo, así que dos compilaciones retocadas del mismo documento dan el
+  mismo PDF. Y usa `import pymupdf`, porque el nombre `fitz` está obsoleto.
 
 ### Cambiado
 - **Todas las tipografías salen de `fonts/`**, y la compilación no usa ninguna
