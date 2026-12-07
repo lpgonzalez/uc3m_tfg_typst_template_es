@@ -5,7 +5,7 @@ Todos los cambios destacables de esta plantilla se documentan en este fichero.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [1.1.0] - 2026-12-07
 
 ### Añadido
 - **`tools/comprobar.sh`**, para quien mantiene la plantilla: compila y
@@ -16,20 +16,6 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
   la declaración PDF/A; con una ruta detrás, deja allí el PDF comprobado.
 - El README explica cómo obtener un PDF reproducible con `SOURCE_DATE_EPOCH`,
   y que la versión de Typst va dentro del PDF.
-
-### Corregido
-- La declaración de uso de IA enlaza ahora la guía de datos personales
-  publicada por la UC3M, igual que la plantilla en LaTeX.
-- La plantilla vuelve a compilar con Typst 0.15.1: el paquete *mitex* pasa
-  de la versión 0.2.4, que falla con ella, a la 0.2.7.
-- **Las licencias de las tipografías**: el README decía que toda la plantilla
-  era MIT, y las tipografías de `fonts/` tienen la suya. Ahora tiene un
-  apartado de licencias, cada tipografía lleva el texto de la suya en `fonts/`,
-  y el capítulo de demostración reconoce la autoría de OpenMoji, que su
-  licencia CC BY-SA 4.0 pide.
-- **`tools/polish.py` ya no cambia el identificador del PDF** (`/ID`) al
-  retocarlo, así que dos compilaciones retocadas del mismo documento dan el
-  mismo PDF. Y usa `import pymupdf`, porque el nombre `fitz` está obsoleto.
 
 ### Cambiado
 - **Todas las tipografías salen de `fonts/`**, y la compilación no usa ninguna
@@ -54,6 +40,20 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
 - **La vista previa de VS Code no usa las tipografías del sistema**
   (`"tinymist.systemFonts": false`), y el README avisa de que no es idéntica
   al PDF final.
+
+### Corregido
+- La declaración de uso de IA enlaza ahora la guía de datos personales
+  publicada por la UC3M, igual que la plantilla en LaTeX.
+- La plantilla vuelve a compilar con Typst 0.15.1: el paquete *mitex* pasa
+  de la versión 0.2.4, que falla con ella, a la 0.2.7.
+- **Las licencias de las tipografías**: el README decía que toda la plantilla
+  era MIT, y las tipografías de `fonts/` tienen la suya. Ahora tiene un
+  apartado de licencias, cada tipografía lleva el texto de la suya en `fonts/`,
+  y el capítulo de demostración reconoce la autoría de OpenMoji, que su
+  licencia CC BY-SA 4.0 pide.
+- **`tools/polish.py` ya no cambia el identificador del PDF** (`/ID`) al
+  retocarlo, así que dos compilaciones retocadas del mismo documento dan el
+  mismo PDF. Y usa `import pymupdf`, porque el nombre `fitz` está obsoleto.
 
 ## [1.0.0] - 2026-05-24
 
