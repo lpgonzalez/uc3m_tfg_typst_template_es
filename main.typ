@@ -1,8 +1,9 @@
 // =====================================================================
 //  TRABAJO DE FIN DE GRADO (TFG) DE LA UC3M — DOCUMENTO PRINCIPAL (Typst)
 //  ---------------------------------------------------------------------
-//  Compilar (PDF normal):  typst compile --font-path fonts main.typ
-//  Compilar (PDF/A-2b):    typst compile --pdf-standard a-2b --font-path fonts main.typ
+//  Compilar (PDF normal):  typst compile --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
+//  Compilar (PDF/A-2b):    typst compile --pdf-standard a-2b --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
+//  (Las tres opciones de tipografías, explicadas en el README.)
 // =====================================================================
 
 // TUS DATOS están en config.typ (edítalos allí).

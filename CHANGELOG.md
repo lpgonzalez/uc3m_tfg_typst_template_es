@@ -13,6 +13,19 @@ y la plantilla sigue [Versionado Semántico](https://semver.org/lang/es/).
 - La plantilla vuelve a compilar con Typst 0.15.1: el paquete *mitex* pasa
   de la versión 0.2.4, que falla con ella, a la 0.2.7.
 
+### Cambiado
+- **Todas las tipografías salen de `fonts/`**, y la compilación no usa ninguna
+  otra: ni las del sistema ni las que Typst lleva dentro
+  (`--ignore-system-fonts` e `--ignore-embedded-fonts`). Antes, el ✓ y la
+  viñeta de segundo nivel salían de lo que hubiera en cada máquina, y el PDF
+  cambiaba según dónde se compilara.
+- **New Computer Modern Math entra en `fonts/`**: es la de las ecuaciones,
+  que antes se tomaba de dentro de Typst.
+- **El ✓ sale de New Computer Modern Math**, como signo de texto, y ya no pasa
+  por OpenMoji.
+- **Las viñetas de las listas son las de LaTeX** (•, –, ∗, ·), que están en
+  TeX Gyre Heros, en lugar de las de Typst por omisión.
+
 ## [1.0.0] - 2026-05-24
 
 Primera versión: **port a [Typst](https://typst.app/)** de la

@@ -27,8 +27,15 @@
   set text(font: "TeX Gyre Heros", size: 12pt, lang: lang)
   set par(justify: true, leading: 0.78em)   // interlineado ~1,15 (ajustable)
 
-  // Emoji a color automáticos con OpenMoji
-  show regex("[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]"): set text(font: "OpenMoji")
+  // Emoji a color automáticos con OpenMoji. El rango deja fuera el ✓
+  // (U+2713): en una tabla o en la declaración de IA es un signo de texto, no
+  // un emoji, y sale de New Computer Modern Math, la de las ecuaciones.
+  show regex("[\u{1F000}-\u{1FAFF}\u{2600}-\u{2712}\u{2714}-\u{27BF}\u{2B00}-\u{2BFF}]"): set text(font: "OpenMoji")
+  show "✓": set text(font: "New Computer Modern Math")
+
+  // Viñetas de las listas: las de LaTeX (•, –, ∗, ·), que están en Heros.
+  // Las de Typst por omisión usan ‣, que Heros no tiene.
+  set list(marker: ([•], [–], [∗], [·]))
 
   // --- Página A4, márgenes UC3M; encabezado a dos caras (par/impar) ---
   set page(

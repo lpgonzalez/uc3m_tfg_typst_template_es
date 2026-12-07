@@ -23,8 +23,9 @@ buscas una sintaxis más sencilla y compilación instantánea, esta es tu opció
 
 - **[Typst](https://github.com/typst/typst) 0.13 o posterior** (desarrollada y
   validada con 0.14.2). Una sola herramienta; no hace falta instalar nada más.
-- Las **tipografías van incluidas** en `fonts/` (TeX Gyre Heros, TeX Gyre Cursor
-  y OpenMoji), así que no tienes que instalarlas en el sistema.
+- Las **tipografías van incluidas** en `fonts/` (TeX Gyre Heros, TeX Gyre Cursor,
+  New Computer Modern Math y OpenMoji), así que no tienes que instalarlas en el
+  sistema.
 - Los paquetes que usa (`mitex`, `glossarium`, `subpar`) se descargan solos de
   [Typst Universe](https://typst.app/universe/) la primera vez que compilas (con
   conexión a internet); después quedan en la caché local.
@@ -42,17 +43,19 @@ Con Typst instalado, desde la carpeta del proyecto:
 
 ```bash
 # PDF normal mientras trabajas
-typst compile --font-path fonts main.typ
+typst compile --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
 
 # Recompila al guardar (previsualización en vivo)
-typst watch --font-path fonts main.typ
+typst watch --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
 
 # PDF/A-2b para la entrega final (ver la sección de PDF/A)
-typst compile --pdf-standard a-2b --font-path fonts main.typ
+typst compile --pdf-standard a-2b --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
 ```
 
-`--font-path fonts` le dice a Typst que use las tipografías incrustadas de la
-plantilla. El resultado es `main.pdf`.
+`--font-path fonts` le dice a Typst que use las tipografías de la plantilla, y
+`--ignore-system-fonts` e `--ignore-embedded-fonts`, que no use ninguna otra: ni
+las de tu sistema ni las que Typst lleva dentro. Así el PDF sale con las mismas
+tipografías en cualquier máquina. El resultado es `main.pdf`.
 
 ### En VS Code (extensión Tinymist)
 
@@ -100,7 +103,7 @@ chapters/
 bibliography/
   bibliography.bib      Tus referencias (formato BibTeX)
 
-fonts/                  Tipografías incrustadas (Heros, Cursor, OpenMoji)
+fonts/                  Tipografías incrustadas (Heros, Cursor, NCM Math, OpenMoji)
 images/
   coverpage/            Logotipos de la UC3M y de la licencia
   examples/             Imágenes usadas por el capítulo de demostración
@@ -151,7 +154,7 @@ preservación a largo plazo con fuentes y metadatos incrustados. Para generarlo:
 2. Compila con el estándar PDF/A activado:
 
    ```bash
-   typst compile --pdf-standard a-2b --font-path fonts main.typ
+   typst compile --pdf-standard a-2b --font-path fonts --ignore-system-fonts --ignore-embedded-fonts main.typ
    ```
 
 3. *(Opcional)* Ejecuta el retoque de marcadores y metadatos:
